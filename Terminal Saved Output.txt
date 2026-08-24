@@ -1,0 +1,67 @@
+Last login: Sun Aug 23 15:39:50 on console
+shazeera@shazeeras-macbook-pro ~ % mkdir -p ~/Desktop/odyssey_project
+cd ~/Desktop/odyssey_project
+shazeera@shazeeras-macbook-pro odyssey_project % python3 -m venv venv
+shazeera@shazeeras-macbook-pro odyssey_project % source venv/bin/activate
+(venv) shazeera@shazeeras-macbook-pro odyssey_project % pip install EbookLib beautifulsoup4 pandas
+Collecting EbookLib
+  Downloading ebooklib-0.20-py3-none-any.whl.metadata (6.3 kB)
+Collecting beautifulsoup4
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting pandas
+  Downloading pandas-3.0.5-cp314-cp314-macosx_10_15_x86_64.whl.metadata (79 kB)
+Collecting lxml (from EbookLib)
+  Downloading lxml-6.1.2-cp314-cp314-macosx_10_15_x86_64.whl.metadata (3.3 kB)
+Collecting six (from EbookLib)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4)
+  Downloading soupsieve-2.9.2-py3-none-any.whl.metadata (4.6 kB)
+Collecting typing-extensions>=4.0.0 (from beautifulsoup4)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting numpy>=2.3.3 (from pandas)
+  Downloading numpy-2.5.2-cp314-cp314-macosx_14_0_x86_64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Downloading ebooklib-0.20-py3-none-any.whl (40 kB)
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading pandas-3.0.5-cp314-cp314-macosx_10_15_x86_64.whl (10.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 48.3 MB/s  0:00:00
+Downloading numpy-2.5.2-cp314-cp314-macosx_14_0_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 22.1 MB/s  0:00:00
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading soupsieve-2.9.2-py3-none-any.whl (37 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading lxml-6.1.2-cp314-cp314-macosx_10_15_x86_64.whl (4.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 17.4 MB/s  0:00:00
+Installing collected packages: typing-extensions, soupsieve, six, numpy, lxml, python-dateutil, EbookLib, beautifulsoup4, pandas
+Successfully installed EbookLib-0.20 beautifulsoup4-4.15.0 lxml-6.1.2 numpy-2.5.2 pandas-3.0.5 python-dateutil-2.9.0.post0 six-1.17.0 soupsieve-2.9.2 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.1.1 -> 26.2.1
+[notice] To update, run: pip install --upgrade pip
+(venv) shazeera@shazeeras-macbook-pro odyssey_project % nano extract_wilson.py
+
+  UW PICO 5.09                File: extract_wilson.py                 Modified  
+
+                print(f"Extracted: Book {book_counter} ({len(text_lines)} lines$
+                book_counter += 1
+                
+    # Save master structured dataset
+    df = pd.DataFrame(extracted_records)
+    df.to_csv(OUTPUT_CSV, index=False, encoding="utf-8")
+    print(f"\nExtraction complete! Master dataset saved to: {OUTPUT_CSV}")
+                        
+if __name__ == "__main__":
+    extract_and_clean_epub(EPUB_PATH)
+                
+                
+                
+    
+    
+    
+    
+                        
+
+
+^G Get Help  ^O WriteOut  ^R Read File ^Y Prev Pg   ^K Cut Text  ^C Cur Pos   
+^X Exit      ^J Justify   ^W Where is  ^V Next Pg   ^U UnCut Text^T To Spell  
